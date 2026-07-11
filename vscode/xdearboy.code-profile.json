@@ -1,23 +1,20 @@
 {
-    // Python settings
-    "[python]": {
-        "editor.formatOnType": true
-    },
-    // Theme and Appearance
     "workbench.colorTheme": "Min Dark",
     "workbench.iconTheme": "symbols",
+    "workbench.productIconTheme": "Default Product Icons",
+    "workbench.editor.labelFormat": "short",
+    "workbench.startupEditor": "newUntitledFile",
+    "workbench.activityBar.location": "top",
+    "workbench.statusBar.visible": true,
+    "workbench.tree.indent": 16,
+    "workbench.list.smoothScrolling": true,
     "editor.fontFamily": "JetBrains Mono",
     "editor.fontSize": 14,
     "editor.lineHeight": 1.8,
     "editor.fontLigatures": true,
     "editor.renderLineHighlight": "gutter",
-    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
-    "editor.rulers": [
-        80,
-        120
-    ],
+    "editor.rulers": [80, 120],
     "editor.unicodeHighlight.nonBasicASCII": false,
-    // Editor Settings
     "editor.formatOnSave": true,
     "editor.formatOnPaste": true,
     "editor.scrollbar.vertical": "hidden",
@@ -25,38 +22,43 @@
     "editor.accessibilitySupport": "off",
     "editor.semanticHighlighting.enabled": false,
     "editor.minimap.enabled": false,
-    "breadcrumbs.enabled": false,
-    // Workbench Settings
-    "workbench.editor.labelFormat": "short",
-    "workbench.startupEditor": "newUntitledFile",
-    "workbench.activityBar.location": "top",
-    "workbench.statusBar.visible": true,
-    // Explorer Settings
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    "editor.cursorBlinking": "smooth",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.smoothScrolling": true,
+    "editor.stickyScroll.enabled": true,
+    "editor.suggestSelection": "first",
+    "editor.quickSuggestions": { "other": true, "comments": false, "strings": true },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.parameterHints.enabled": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.linkedEditing": true,
+    "editor.renderWhitespace": "none",
+    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font Mono",
+    "terminal.integrated.smoothScrolling": true,
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "[python]": { "editor.formatOnType": true },
     "explorer.compactFolders": false,
     "explorer.fileNesting.enabled": true,
     "explorer.confirmDelete": false,
-    // Git Settings
+    "breadcrumbs.enabled": false,
     "git.autofetch": true,
     "git.enableSmartCommit": true,
-    // APC Customizations
-    "apc.electron": {
-        "titleBarStyle": "hiddenInset"
-    },
-    "apc.header": {
-        "height": 36
-    },
-    "apc.listRow": {
-        "height": 24
-    },
+    "git.confirmSync": false,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "apc.electron": { "titleBarStyle": "hiddenInset" },
+    "apc.header": { "height": 36 },
+    "apc.listRow": { "height": 24 },
     "apc.font.family": "JetBrains Mono",
-    // Codeium Settings ( default )
-    "codeium.enableConfig": {
-        "*": true,
-        "markdown": true
-    },
-    "codeium.enableSearch": true,
-    // Other
     "remote.autoForwardPortsSource": "hybrid",
     "security.workspace.trust.untrustedFiles": "open",
-    "symbols.hidesExplorerArrows": false
+    "symbols.hidesExplorerArrows": false,
+    "workbench.editor.empty.hint": "hidden",
+    "docker.extension.enableComposeLanguageServer": false,
+    "telemetry.telemetryLevel": "off"
 }

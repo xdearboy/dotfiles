@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+
+import curses
+
+CATEGORIES = [
+    {"name": "cd", "title": "Navigation", "items": [
+        ("..", "cd .."), ("...", "cd ../.."), ("z <dir>", "smart cd (zoxide)"),
+    ]},
+    {"name": "ls", "title": "Files", "items": [
+        ("ll", "detailed list"), ("lt", "tree (2 levels)"), ("cat", "bat (syntax highlight)"),
+        ("find", "fd (faster find)"), ("y", "yazi file manager"), ("v", "nvim ."),
+    ]},
+    {"name": "git", "title": "Git", "items": [
+        ("gs", "status"), ("gl", "log (graph)"), ("gd", "diff"), ("ga", "add"),
+        ("gc", "commit"), ("gp", "push"), ("gb", "branches"), ("gco", "checkout"),
+        ("gst", "stash"), ("gr", "restore"),
+    ]},
+    {"name": "docker", "title": "Docker", "items": [
+        ("dk", "docker"), ("dkps", "ps"), ("dkup", "compose up -d"),
+        ("dkdown", "compose down"), ("dklog", "compose logs -f"), ("dksh", "compose exec"),
+    ]},
+    {"name": "k8s", "title": "Kubernetes", "items": [
+        ("k", "kubectl"), ("kgp", "get pods"), ("kgs", "get svc"), ("kgn", "get nodes"),
+        ("klog", "logs -f"), ("kex", "exec -it"), ("kns", "set namespace"),
+    ]},
+    {"name": "tofu", "title": "Terraform / OpenTofu", "items": [
+        ("tf", "tofu"), ("tfi", "init"), ("tfp", "plan"), ("tfa", "apply"), ("tfd", "destroy"),
+    ]},
+    {"name": "net", "title": "Network", "items": [
+        ("myip", "public IP"), ("localip", "local IP"), ("ports", "listening ports"),
+        ("ping3", "ping 3 packets"), ("dns", "dig short"), ("sniff", "tcpdump"),
+    ]},
+    {"name": "remote", "title": "SSH / Mosh", "items": [
+        ("sc", "ssh + auto key deploy"), ("m", "mosh (mobile shell)"),
+    ]},
+]
+
+PAD = 10
+
+
+def draw_page(stdscr, cat_idx, max_y, max_x):
+    cat = CATEGORIES[cat_idx]
+    n_cats = len(CATEGORIES)
+    stdscr.erase()
+
+    # top bar
+    y, x = 0, 2
+    try:
+        for i, c in enumerate(CATEGORIES):
+            label = f" {c['name']} "
+            if len(label) + x > max_x - 10:
+                break
+            style = curses.A_BOLD | curses.A_REVERSE if i == cat_idx else curses.color_pair(5)
+            stdscr.addnstr(y, x, label, max_x - 1, style)
+            x += len(label)
+        page_str = f"{cat_idx + 1}/{n_cats}"
+        stdscr.addnstr(y, max_x - len(page_str) - 2, page_str, max_x - 1,
+                       curses.color_pair(4) | curses.A_BOLD)
+    except curses.error:
+        pass
+
+    # separator
+    try:
+        stdscr.addnstr(1, 0, "─" * (max_x - 1), max_x - 1, curses.color_pair(6))
+    except curses.error:
+        pass
+
+    # category header
+    try:
+        stdscr.addnstr(2, 0, f"  {cat['title']}", max_x - 1,
+                       curses.color_pair(1) | curses.A_BOLD)
+    except curses.error:
+        pass
+
+    # items
+    y = 4
+    for cmd, desc in cat["items"]:
+        if y >= max_y - 2:
+            break
+        try:
+            stdscr.addnstr(y, 0, f"  {cmd:<{PAD}}  {desc}", max_x - 1, curses.color_pair(2))
+        except curses.error:
+            pass
+        y += 1
+
+    # bottom
+    try:
+        stdscr.addnstr(max_y - 2, 0, "─" * (max_x - 1), max_x - 1, curses.color_pair(6))
+        stdscr.addnstr(max_y - 1, 0, f" h │ ← → switch page │ q quit",
+                       max_x - 1, curses.color_pair(3) | curses.A_REVERSE)
+    except curses.error:
+        pass
+
+    stdscr.refresh()
+
+
+def main(stdscr):
+    curses.curs_set(0)
+    curses.use_default_colors()
+    curses.init_pair(1, curses.COLOR_CYAN, -1)
+    curses.init_pair(2, curses.COLOR_GREEN, -1)
+    curses.init_pair(3, curses.COLOR_WHITE, -1)
+    curses.init_pair(4, curses.COLOR_YELLOW, -1)
+    curses.init_pair(5, -1, -1)
+    curses.init_pair(6, -1, 235)
+
+    cat_idx = 0
+    max_y, max_x = stdscr.getmaxyx()
+    draw_page(stdscr, cat_idx, max_y, max_x)
+
+    while True:
+        ch = stdscr.getch()
+
+        if ch == 27:
+            ch2 = stdscr.getch()
+            if ch2 == 91:
+                ch3 = stdscr.getch()
+                if ch3 == 67: ch = ord("l")
+                elif ch3 == 68: ch = ord("h")
+                elif ch3 == 65: ch = ord("k")
+                elif ch3 == 66: ch = ord("j")
+                elif ch3 == 72: ch = ord("g")
+                elif ch3 == 70: ch = ord("G")
+                else: continue
+            else:
+                continue
+
+        if ch == curses.KEY_RESIZE:
+            max_y, max_x = stdscr.getmaxyx()
+            draw_page(stdscr, cat_idx, max_y, max_x)
+            continue
+
+        if ch in (ord("q"), ord("Q"), 3):
+            break
+        elif ch in (ord("l"), ord(" "), curses.KEY_RIGHT):
+            cat_idx = (cat_idx + 1) % len(CATEGORIES)
+        elif ch in (ord("h"), curses.KEY_LEFT):
+            cat_idx = (cat_idx - 1) % len(CATEGORIES)
+        elif ch in (ord("g"), curses.KEY_HOME):
+            cat_idx = 0
+        elif ch in (ord("G"), curses.KEY_END):
+            cat_idx = len(CATEGORIES) - 1
+        elif ord("1") <= ch <= ord("8"):
+            cat_idx = min(ch - ord("1"), len(CATEGORIES) - 1)
+        else:
+            continue
+
+        draw_page(stdscr, cat_idx, max_y, max_x)
+
+
+if __name__ == "__main__":
+    try:
+        curses.wrapper(main)
+    except KeyboardInterrupt:
+        pass

@@ -1,0 +1,79 @@
+palette = "catppuccin_mocha"
+add_newline = false
+format = "$all"
+continuation_prompt = '  ▶ '
+
+[character]
+success_symbol = "[❯](bold mauve)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold subtext1)"
+
+[directory]
+style = "bold lavender"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+"Projects" = " "
+
+[git_branch]
+symbol = " "
+style = "bold peach"
+format = "[ $symbol $branch]($style)"
+
+[git_status]
+style = "bold red"
+format = "[*]($style)"
+
+[python]
+symbol = " "
+style = "bold yellow"
+format = "[ $symbol$version]($style)"
+
+[nodejs]
+symbol = " "
+style = "bold green"
+format = "[ $symbol$version]($style)"
+
+[rust]
+symbol = "🦀 "
+style = "bold red"
+format = "[ $symbol$version]($style)"
+
+[cmd_duration]
+min_time = 3000
+style = "bold overlay1"
+format = "[ $duration]($style)"
+
+[status]
+format = "[$symbol$common_meaning$signal_name]($style) "
+success_symbol = ""
+symbol = "✗ "
+style = "bold red"
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+overlay1 = "#7f849c"
+surface0 = "#313244"
+base = "#1e1e2e"

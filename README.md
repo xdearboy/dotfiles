@@ -1,58 +1,127 @@
+# dotfiles
 
-<div align="center">
-<h1>xdearboy dotfile configs</h1>
-</div>
+[English](README_EN.md) | **Русский**
 
-<pre align="center">
-<a href="#"><a href="#vscode">VSCode</a> • <a href="#">Other (Soon)</a></a>
-</pre>
+dev environment — Catppuccin Mocha + JetBrains Mono Nerd Font
 
+![preview](preview.png)
 
-![image](https://i.imgur.com/mLXUtjS.png)
+*Alacritty + tmux + zsh + starship + neovim*
 
+## install
 
-<div align="center" id="vscode">
-<h1>VS Code</h1>
-</div>
-
-![image](https://i.imgur.com/BY7Xj0Q.png)
-
-# Plugins
-```
-Design:
-- Min Theme - A minimal theme that comes in dark and light.
-- Symbols - A simple file icon theme for VS Code
-- Markdown All in One - System Default (README.md Preview Theme)
-- Apc Customize UI++ - Advanced VSCode user interface customizations. 
-- Indent-rainbow - Makes indentation easier to read
-
-Python:
-- Python (Python typehints)
-- Python Debugger 
-- Pylance 
-- Ruff
-
-Java:
-- Java extensions for VS Code
-
-Automations & Help:
-- Codeium (AI with autocomplete)
-- GitHub Tools (Suite of tools for Github)
-- YAML (.yml, .yaml files typehints)
-- Color Picker (Color Picker for VSCode)
-- EditorConfig (Support for .editorconfig files.)
-- Remote SSH, Remote Explorer, SFTP. (Help to connect to remote server and work with it.)
-- Tailscale (Helps to connect to devices outside my network.)
-- Wakatime (Coding stats)
-
-Other:
-- Discord Presence (Show the coding process with details in Discord Status)
-- YandexMusic (Music player)
-- Vscode Terminal Themes (Terminal Themes for VSCode)
+```bash
+git clone https://github.com/xdearboy/dotfiles.git ~/dotfiles
+cd ~/dotfiles && chmod +x install.sh && ./install.sh
 ```
 
-# [xdearboy.code-profile](https://github.com/xdearboy/dotfiles/tree/main/vscode/xdearboy.code-profile.json)
+после `./install.sh` выполни `exec zsh`
+
+## стек
+
+| компонент | инструмент |
+|-----------|------------|
+| shell | zsh + starship + vi mode |
+| editor | neovim (lazy.nvim) |
+| terminal | alacritty + tmux |
+| файлы | yazi + eza + bat + fd |
+| git | delta + lazygit |
+| devops | docker + k8s + tofu + ansible |
+
+## shell
+
+### aliases
 
 ```
-Inspired by: https://github.com/nixxoq/dotfiles and https://github.com/devbutlazy/dotfiles
+v       nvim .          y       yazi
+gs      git status      gl      git log
+gd      git diff        ga      git add
+gc      git commit      gp      git push
+dkup    compose up      dkdown  compose down
+k       kubectl         kgp     get pods
+tf      tofu            tfa     tofu apply
+sc      ssh-connect     h       cheatsheet
+```
+
+### инструменты
+
+- **zoxide** — умный `cd`
+- **fzf-tab** — fuzzy completion
+- **atuin** — история команд (синк через облако)
+- **direnv** — автоматически подгружает `.env`
+- **tldr** — укороченные man-страницы
+
+### функции
+
+- `mkcd` — создать папку и зайти
+- `extract` — распаковать любой архив
+- `backup` — бэкап файла с таймстемпом
+- `ports` — показать слушающие порты
+
+## tmux
+
+prefix: `Ctrl+A`
+
+| комбинация | действие |
+|------------|----------|
+| `prefix + \|` | горизонтальный split |
+| `prefix + -` | вертикальный split |
+| `prefix + h/j/k/l` | навигация по панелям |
+| `prefix + r` | перезагрузка конфига |
+| `prefix + Ctrl-S` | сохранить сессию |
+| `prefix + Ctrl-R` | восстановить сессию |
+
+статус-бар — сессия, язык проекта, git, время
+
+автосейв каждые 15 минут через tmux-continuum
+
+## neovim
+
+LSP — lua, python, typescript, rust, go
+
+| клавиша | действие |
+|---------|----------|
+| `gd` | перейти к определению |
+| `gr` |.references |
+| `K` | hover документация |
+| `Ctrl+j` | принять copilot |
+| `leader + f` | форматировать |
+| `leader + e` | файловый менеджер |
+
+плагины — telescope, treesitter, copilot, gitsigns, todo-comments, which-key, neo-tree
+
+## vscode
+
+35 расширений — python, go, rust, docker, k8s, ansible, gitlens, eslint
+
+автоустанавливаются через `install.sh`
+
+## скрипты
+
+- `h` — интерактивная шпаргалка (← → навигация, q выход)
+- `sc user@host` — ssh с автодеплоем ключа
+
+## структура
+
+```
+dotfiles/
+├── install.sh
+├── Brewfile
+├── .zshrc
+├── .zprofile
+├── .gitconfig
+├── .tmux.conf
+├── .macos
+├── bin/
+│   ├── h
+│   └── ssh-connect
+├── vscode/
+│   └── extensions.txt
+└── .config/
+    ├── starship.toml
+    ├── alacritty/alacritty.toml
+    ├── nvim/
+    ├── yazi/yazi.toml
+    ├── karabiner/karabiner.json
+    └── Code/User/settings.json
 ```

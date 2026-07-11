@@ -1,0 +1,51 @@
+[manager]
+cwd = { fg = "#89b4fa" }
+
+hovered         = { fg = "#1e1e2e", bg = "#cba6f7" }
+preview_hovered = { fg = "#1e1e2e", bg = "#cba6f7" }
+
+find_keyword  = { fg = "#f9e2af", bold = true }
+find_position = { fg = "#f5c2e7", bg = "#45475a", bold = true }
+
+marker_selected = { fg = "#a6e3a1", bold = true }
+marker_copied   = { fg = "#f9e2af", bold = true }
+marker_marked   = { fg = "#89b4fa", bold = true }
+
+tab_active   = { fg = "#1e1e2e", bg = "#cba6f7", bold = true }
+tab_inactive = { fg = "#cdd6f4", bg = "#313244" }
+tab_width    = 1
+
+count_copied = { fg = "#1e1e2e", bg = "#f9e2af", bold = true }
+count_cut    = { fg = "#1e1e2e", bg = "#f38ba8", bold = true }
+count_selected = { fg = "#1e1e2e", bg = "#a6e3a1", bold = true }
+
+permissions_t = { fg = "#a6e3a1" }
+permissions_r = { fg = "#f9e2af" }
+permissions_w = { fg = "#f38ba8" }
+permissions_x = { fg = "#89b4fa" }
+permissions_s = { fg = "#6c7086" }
+
+[file]
+# Blue for directories
+[file.dir]
+fg = "#89b4fa"
+
+[markup]
+bold   = { bold = true }
+italic = { italic = true }
+underline = { underline = true }
+
+[status]
+perm_true  = { fg = "#a6e3a1" }
+perm_false = { fg = "#f38ba8" }
+number     = { fg = "#cdd6f4", bold = true }
+
+[which]
+mask_active   = { fg = "#1e1e2e", bg = "#cba6f7", bold = true }
+mask_inactive = { fg = "#1e1e2e", bg = "#45475a" }
+
+[help]
+on      = { fg = "#cba6f7", bold = true }
+exec    = { fg = "#89b4fa" }
+header  = { fg = "#cdd6f4", bold = true }
+footer  = { fg = "#cdd6f4" }

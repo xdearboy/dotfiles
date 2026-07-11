@@ -1,0 +1,60 @@
+#!/bin/bash
+
+R=$'\033[0m' B=$'\033[1m' DIM=$'\033[2m'
+RED=$'\033[31m' GREEN=$'\033[32m' YELLOW=$'\033[33m'
+CYAN=$'\033[36m' WHITE=$'\033[97m'
+
+OK="${GREEN}✓${R}" FAIL="${RED}✗${R}" WAIT="${YELLOW}●${R}"
+KEY="${YELLOW}🔑${R}" LOCK="${RED}🔒${R}" ROCKET="${GREEN}🚀${R}"
+
+W=42
+
+banner() {
+  local line=$(printf '%0.s─' $(seq 1 $W))
+  echo ""
+  printf "  ${B}${CYAN}+%s+${R}\n" "$line"
+  printf "  ${B}${CYAN}│${R}  ${B}${WHITE}ssh-connect${R}  ${DIM}v1.0${R}%*s${B}${CYAN}│${R}\n" $((W - 22)) ""
+  printf "  ${B}${CYAN}│${R}  ${DIM}auto key deploy on first login${R}%*s${B}${CYAN}│${R}\n" $((W - 32)) ""
+  printf "  ${B}${CYAN}+%s+${R}\n" "$line"
+  echo ""
+}
+
+HOST="${1:?Usage: ssh-connect user@host [port]}"
+PORT="${2:-22}"
+
+banner
+
+if ssh -o BatchMode=yes -o ConnectTimeout=5 -p "$PORT" "$HOST" true 2>/dev/null; then
+  printf "  ${OK}  ${GREEN}key already deployed${R}\n\n"
+  printf "  ${ROCKET}  connecting...\n\n"
+  exec ssh -p "$PORT" "$HOST"
+fi
+
+printf "  ${LOCK}  first time connecting to ${B}${HOST}${R}\n"
+printf "  ${KEY}  need to deploy SSH key\n\n"
+printf "  ${WAIT}  copying key (will ask for password)...\n\n"
+
+ssh-copy-id -o StrictHostKeyChecking=no -o ConnectTimeout=10 -p "$PORT" "$HOST" >/dev/null 2>&1
+EXIT=$?
+
+if [ $EXIT -eq 0 ]; then
+  printf "\n  ${OK}  ${GREEN}key deployed${R}\n\n"
+  printf "  ${ROCKET}  connecting to ${B}${HOST}${R}...\n\n"
+  exec ssh -p "$PORT" "$HOST"
+elif [ $EXIT -eq 1 ]; then
+  printf "\n  ${FAIL}  ${RED}wrong password or auth rejected${R}\n"
+elif [ $EXIT -eq 2 ]; then
+  printf "\n  ${FAIL}  ${RED}usage error — bad arguments${R}\n"
+elif [ $EXIT -eq 5 ]; then
+  printf "\n  ${FAIL}  ${RED}connection refused — ssh not running on host${R}\n"
+elif [ $EXIT -eq 6 ]; then
+  printf "\n  ${FAIL}  ${RED}host key verification failed${R}\n"
+elif [ $EXIT -eq 130 ]; then
+  printf "\n  ${FAIL}  ${RED}cancelled by user${R}\n"
+elif [ $EXIT -eq 255 ]; then
+  printf "\n  ${FAIL}  ${RED}connection failed — check host/port/firewall${R}\n"
+else
+  printf "\n  ${FAIL}  ${RED}deploy failed (exit $EXIT)${R}\n"
+fi
+
+exit 1
