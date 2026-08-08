@@ -1,0 +1,82 @@
+{
+  "Gin App Boilerplate": {
+    "prefix": "ginapp",
+    "body": [
+      "package main",
+      "",
+      "import (",
+      "\t\"net/http\"",
+      "\t\"github.com/gin-gonic/gin\"",
+      ")",
+      "",
+      "func main() {",
+      "\tr := gin.Default()",
+      "",
+      "\tr.GET(\"/ping\", func(c *gin.Context) {",
+      "\t\tc.JSON(http.StatusOK, gin.H{",
+      "\t\t\t\"message\": \"pong\",",
+      "\t\t})",
+      "\t})",
+      "",
+      "\tr.Run(\":${1:8080}\")",
+      "}"
+    ],
+    "description": "Gin Web Framework server template"
+  },
+  "Fiber App Boilerplate": {
+    "prefix": "fiberapp",
+    "body": [
+      "package main",
+      "",
+      "import (",
+      "\t\"log\"",
+      "\t\"github.com/gofiber/fiber/v2\"",
+      ")",
+      "",
+      "func main() {",
+      "\tapp := fiber.New()",
+      "",
+      "\tapp.Get(\"/\", func(c *fiber.Ctx) error {",
+      "\t\treturn c.SendString(\"Hello, World!\")",
+      "\t})",
+      "",
+      "\tlog.Fatal(app.Listen(\":${1:3000}\"))",
+      "}"
+    ],
+    "description": "Fiber Web Framework server template"
+  },
+  "Go Struct with JSON": {
+    "prefix": "gostruct",
+    "body": [
+      "type ${1:ModelName} struct {",
+      "\tID        int64     `json:\"id\"`",
+      "\tName      string    `json:\"name\"`",
+      "\tCreatedAt string    `json:\"created_at\"`",
+      "}"
+    ],
+    "description": "Go struct definition with JSON tags"
+  },
+  "Standard HTTP Server": {
+    "prefix": "gohttp",
+    "body": [
+      "package main",
+      "",
+      "import (",
+      "\t\"fmt\"",
+      "\t\"log\"",
+      "\t\"net/http\"",
+      ")",
+      "",
+      "func handler(w http.ResponseWriter, r *http.Request) {",
+      "\tfmt.Fprintf(w, \"Hi there, %s!\", r.URL.Path[1:])",
+      "}",
+      "",
+      "func main() {",
+      "\thttp.HandleFunc(\"/\", handler)",
+      "\tlog.Println(\"Server listening on :8080...\")",
+      "\tlog.Fatal(http.ListenAndServe(\":8080\", nil))",
+      "}"
+    ],
+    "description": "Go net/http standard server"
+  }
+}

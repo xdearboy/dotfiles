@@ -1,0 +1,330 @@
+{
+  "Flask App Minimal": {
+    "prefix": "flaskapp",
+    "body": [
+      "from flask import Flask, render_template, request, jsonify",
+      "",
+      "app = Flask(__name__)",
+      "",
+      "@app.route('/')",
+      "def index():",
+      "    return jsonify({\"message\": \"Hello, World!\"})",
+      "",
+      "if __name__ == '__main__':",
+      "    app.run(debug=True, port=${1:5000})"
+    ],
+    "description": "Create a basic Flask application boilerplate"
+  },
+  "Flask Route GET/POST": {
+    "prefix": "flaskroute",
+    "body": [
+      "@app.route('/${1:path}', methods=['${2:GET}'])",
+      "def ${3:func_name}():",
+      "    ${4:pass}"
+    ],
+    "description": "Flask route decorator"
+  },
+  "Flask Blueprint": {
+    "prefix": "flaskbp",
+    "body": [
+      "from flask import Blueprint, jsonify",
+      "",
+      "${1:bp_name} = Blueprint('${1:bp_name}', __name__, url_prefix='/${2:api}')",
+      "",
+      "@${1:bp_name}.route('/${3:endpoint}')",
+      "def ${4:handler}():",
+      "    return jsonify({\"status\": \"ok\"})"
+    ],
+    "description": "Flask Blueprint template"
+  },
+  "FastAPI App Minimal": {
+    "prefix": "fastapi",
+    "body": [
+      "from fastapi import FastAPI, HTTPException",
+      "from pydantic import BaseModel",
+      "import uvicorn",
+      "",
+      "app = FastAPI(title=\"${1:API Name}\", version=\"1.0.0\")",
+      "",
+      "@app.get('/')",
+      "async def root():",
+      "    return {\"message\": \"Hello World\"}",
+      "",
+      "if __name__ == '__main__':",
+      "    uvicorn.run('main:app', host='127.0.0.1', port=${2:8000}, reload=True)"
+    ],
+    "description": "FastAPI application boilerplate with Uvicorn runner"
+  },
+  "FastAPI Lifespan Async": {
+    "prefix": "falifespan",
+    "body": [
+      "from contextlib import asynccontextmanager",
+      "from fastapi import FastAPI",
+      "",
+      "@asynccontextmanager",
+      "async def lifespan(app: FastAPI):",
+      "    # Startup: setup DB connections, caches, etc.",
+      "    print(\"Starting up...\")",
+      "    yield",
+      "    # Shutdown: close DB connections",
+      "    print(\"Shutting down...\")",
+      "",
+      "app = FastAPI(lifespan=lifespan)"
+    ],
+    "description": "FastAPI async lifespan contextmanager template"
+  },
+  "FastAPI CORS Middleware": {
+    "prefix": "facors",
+    "body": [
+      "from fastapi.middleware.cors import CORSMiddleware",
+      "",
+      "app.add_middleware(",
+      "    CORSMiddleware,",
+      "    allow_origins=[\"${1:*}\"],",
+      "    allow_credentials=True,",
+      "    allow_methods=[\"*\"],",
+      "    allow_headers=[\"*\"],",
+      ")"
+    ],
+    "description": "FastAPI CORS middleware setup"
+  },
+  "FastAPI Route GET": {
+    "prefix": "faget",
+    "body": [
+      "@app.get('/${1:endpoint}', response_model=${2:dict})",
+      "async def ${3:get_item}():",
+      "    return {\"${4:status}\": \"${5:ok}\"}"
+    ],
+    "description": "FastAPI GET route"
+  },
+  "FastAPI Route POST": {
+    "prefix": "fapost",
+    "body": [
+      "@app.post('/${1:endpoint}', status_code=${2:201})",
+      "async def ${3:create_item}(payload: ${4:ItemModel}):",
+      "    return payload"
+    ],
+    "description": "FastAPI POST route"
+  },
+  "Disnake Bot Boilerplate": {
+    "prefix": "disnakebot",
+    "body": [
+      "import disnake",
+      "from disnake.ext import commands",
+      "import os",
+      "",
+      "intents = disnake.Intents.default()",
+      "intents.message_content = True",
+      "",
+      "bot = commands.Bot(command_prefix=\"${1:!}\", intents=intents)",
+      "",
+      "@bot.event",
+      "async def on_ready():",
+      "    print(f\"Logged in as {bot.user} (ID: {bot.user.id})\")",
+      "",
+      "if __name__ == \"__main__\":",
+      "    bot.run(os.getenv(\"BOT_TOKEN\", \"${2:YOUR_TOKEN_HERE}\"))"
+    ],
+    "description": "Disnake Discord bot template"
+  },
+  "Disnake Slash Command": {
+    "prefix": "disnakeslash",
+    "body": [
+      "@bot.slash_command(name=\"${1:command_name}\", description=\"${2:Command description}\")",
+      "async def ${1:command_name}(inter: disnake.ApplicationCommandInteraction${3:, arg: str}):",
+      "    await inter.response.send_message(f\"${4:Response}\", ephemeral=${5:False})"
+    ],
+    "description": "Disnake slash command template"
+  },
+  "Disnake Cog Extension": {
+    "prefix": "disnakecog",
+    "body": [
+      "import disnake",
+      "from disnake.ext import commands",
+      "",
+      "class ${1:MyCog}(commands.Cog):",
+      "    def __init__(self, bot: commands.Bot):",
+      "        self.bot = bot",
+      "",
+      "    @commands.Cog.listener()",
+      "    async def on_ready(self):",
+      "        print(f\"${1:MyCog} loaded\")",
+      "",
+      "    @commands.slash_command(name=\"${2:ping}\", description=\"${3:Ping command}\")",
+      "    async def ${2:ping}(self, inter: disnake.ApplicationCommandInteraction):",
+      "        await inter.response.send_message(\"Pong!\")",
+      "",
+      "def setup(bot: commands.Bot):",
+      "    bot.add_cog(${1:MyCog}(bot))"
+    ],
+    "description": "Disnake Cog extension module"
+  },
+  "Aiogram 3 Bot Boilerplate": {
+    "prefix": "aiogrambot",
+    "body": [
+      "import asyncio",
+      "import logging",
+      "import sys",
+      "from os import getenv",
+      "",
+      "from aiogram import Bot, Dispatcher, html",
+      "from aiogram.client.default import DefaultBotProperties",
+      "from aiogram.enums import ParseMode",
+      "from aiogram.filters import CommandStart",
+      "from aiogram.types import Message",
+      "",
+      "TOKEN = getenv(\"BOT_TOKEN\", \"${1:YOUR_TOKEN_HERE}\")",
+      "dp = Dispatcher()",
+      "",
+      "@dp.message(CommandStart())",
+      "async def command_start_handler(message: Message) -> None:",
+      "    await message.answer(f\"Hello, {html.bold(message.from_user.full_name)}!\")",
+      "",
+      "async def main() -> None:",
+      "    bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))",
+      "    await dp.start_polling(bot)",
+      "",
+      "if __name__ == \"__main__\":",
+      "    logging.basicConfig(level=logging.INFO, stream=sys.stdout)",
+      "    asyncio.run(main())"
+    ],
+    "description": "Aiogram 3 Telegram bot boilerplate"
+  },
+  "Aiogram 3 Router Handler": {
+    "prefix": "aiogramcmd",
+    "body": [
+      "from aiogram import Router, F",
+      "from aiogram.filters import Command",
+      "from aiogram.types import Message",
+      "",
+      "router = Router()",
+      "",
+      "@router.message(Command(\"${1:start}\"))",
+      "async def ${2:handle_start}(message: Message):",
+      "    await message.answer(\"${3:Hello!}\")"
+    ],
+    "description": "Aiogram 3 command handler with Router"
+  },
+  "Aiogram 3 FSM State": {
+    "prefix": "aiogramfsm",
+    "body": [
+      "from aiogram.fsm.state import StatesGroup, State",
+      "from aiogram.fsm.context import FSMContext",
+      "",
+      "class ${1:FormState}(StatesGroup):",
+      "    ${2:name} = State()",
+      "    ${3:age} = State()"
+    ],
+    "description": "Aiogram 3 FSM StatesGroup definition"
+  },
+  "Aiogram 3 Inline Keyboard": {
+    "prefix": "aiogramkb",
+    "body": [
+      "from aiogram.utils.keyboard import InlineKeyboardBuilder",
+      "from aiogram.types import InlineKeyboardButton",
+      "",
+      "def get_${1:main}_keyboard():",
+      "    builder = InlineKeyboardBuilder()",
+      "    builder.add(InlineKeyboardButton(",
+      "        text=\"${2:Click Me}\",",
+      "        callback_data=\"${3:btn_click}\"",
+      "    ))",
+      "    return builder.as_markup()"
+    ],
+    "description": "Aiogram 3 InlineKeyboardBuilder snippet"
+  },
+  "SQLAlchemy 2.0 Async Session": {
+    "prefix": "sqlaasync",
+    "body": [
+      "from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession",
+      "from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column",
+      "",
+      "DATABASE_URL = \"sqlite+aiosqlite:///${1:test.db}\"",
+      "",
+      "engine = create_async_engine(DATABASE_URL, echo=True)",
+      "async_session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)",
+      "",
+      "class Base(DeclarativeBase):",
+      "    pass",
+      "",
+      "async def get_db():",
+      "    async with async_session() as session:",
+      "        yield session"
+    ],
+    "description": "SQLAlchemy 2.0 Async engine and session maker"
+  },
+  "Logging Setup": {
+    "prefix": "logsetup",
+    "body": [
+      "import logging",
+      "import sys",
+      "",
+      "logging.basicConfig(",
+      "    level=logging.${1:INFO},",
+      "    format=\"%(asctime)s [%(levelname)s] %(name)s: %(message)s\",",
+      "    handlers=[",
+      "        logging.StreamHandler(sys.stdout)",
+      "    ]",
+      ")",
+      "logger = logging.getLogger(__name__)"
+    ],
+    "description": "Standard Python logging configuration"
+  },
+  "Async Main Boilerplate": {
+    "prefix": "asyncmain",
+    "body": [
+      "import asyncio",
+      "import logging",
+      "",
+      "async def main():",
+      "    ${1:pass}",
+      "",
+      "if __name__ == '__main__':",
+      "    logging.basicConfig(level=logging.INFO)",
+      "    try:",
+      "        asyncio.run(main())",
+      "    except (KeyboardInterrupt, SystemExit):",
+      "        logging.info(\"Program stopped.\")"
+    ],
+    "description": "Asyncio main function runner with exception handling"
+  },
+  "Pydantic Model": {
+    "prefix": "pymodel",
+    "body": [
+      "from pydantic import BaseModel, Field",
+      "from typing import Optional",
+      "",
+      "class ${1:ModelName}(BaseModel):",
+      "    id: Optional[int] = None",
+      "    name: str = Field(..., description=\"${2:Description}\")"
+    ],
+    "description": "Pydantic BaseModel schema"
+  },
+  "Django View (CBV)": {
+    "prefix": "djview",
+    "body": [
+      "from django.shortcuts import render",
+      "from django.views import View",
+      "from django.http import JsonResponse",
+      "",
+      "class ${1:MyView}(View):",
+      "    def get(self, request):",
+      "        return JsonResponse({\"message\": \"Success\"})"
+    ],
+    "description": "Django Class Based View"
+  },
+  "Django Model": {
+    "prefix": "djmodel",
+    "body": [
+      "from django.db import models",
+      "",
+      "class ${1:ModelName}(models.Model):",
+      "    name = models.CharField(max_length=255)",
+      "    created_at = models.DateTimeField(auto_now_add=True)",
+      "",
+      "    def __str__(self):",
+      "        return self.name"
+    ],
+    "description": "Django Model class"
+  }
+}

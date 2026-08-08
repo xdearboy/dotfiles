@@ -49,6 +49,7 @@ return {
     dependencies = {
       { "williamboman/mason.nvim", config = true },
       "williamboman/mason-lspconfig.nvim",
+      "hrsh7th/cmp-nvim-lsp",
       { "j-hui/fidget.nvim", opts = {} },
     },
     config = function()
@@ -74,15 +75,21 @@ return {
         map("<leader>e", vim.diagnostic.open_float)
       end
 
+      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
       mason_lspconfig.setup({
         ensure_installed = { "lua_ls", "pyright", "ts_ls", "rust_analyzer", "gopls" },
         handlers = {
           function(server_name)
-            lspconfig[server_name].setup({ on_attach = on_attach })
+            lspconfig[server_name].setup({
+              on_attach = on_attach,
+              capabilities = capabilities,
+            })
           end,
           ["lua_ls"] = function()
             lspconfig.lua_ls.setup({
               on_attach = on_attach,
+              capabilities = capabilities,
               settings = {
                 Lua = {
                   diagnostics = { globals = { "vim" } },
@@ -123,6 +130,7 @@ return {
       local lspkind = require("lspkind")
 
       require("luasnip.loaders.from_vscode").lazy_load()
+      require("luasnip.loaders.from_vscode").lazy_load({ paths = { vim.fn.stdpath("config") .. "/snippets" } })
 
       cmp.setup({
         snippet = {

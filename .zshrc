@@ -4,7 +4,7 @@ if [[ -f /opt/homebrew/bin/brew ]]; then
 fi
 
 # -- prompt — starship --
-eval "$(starship init zsh)"
+command -v starship &>/dev/null && eval "$(starship init zsh)"
 
 # -- vi mode --
 bindkey -v
@@ -21,7 +21,7 @@ SAVEHIST=50000
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY HIST_FIND_NO_DUPS
 
-eval "$(atuin init zsh)"
+command -v atuin &>/dev/null && eval "$(atuin init zsh)"
 
 # -- general --
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS CORRECT INTERACTIVE_COMMENTS NO_BEEP
@@ -76,8 +76,10 @@ BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
 
 # -- completion --
 zmodload zsh/complist
-autoload -Uz compinit && compinit
+# fpath должен быть заполнен ДО compinit, иначе brew-комплишены не подхватятся
 [[ -d "$BREW_PREFIX/share/zsh/site-functions" ]] && fpath+=("$BREW_PREFIX/share/zsh/site-functions")
+[[ -d "$HOME/.zsh/completions" ]] && fpath=("$HOME/.zsh/completions" $fpath)
+autoload -Uz compinit && compinit
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
@@ -124,13 +126,15 @@ if command -v fzf &>/dev/null; then
   export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 
   source <(fzf --zsh)
-  [[ -f ~/.oh-my-zsh/custom/plugins/fzf-tab/fzf-tab.plugin.zsh ]] && \
-    source ~/.oh-my-zsh/custom/plugins/fzf-tab/fzf-tab.plugin.zsh
+  for _ft in ~/.zsh/plugins/fzf-tab ~/.oh-my-zsh/custom/plugins/fzf-tab; do
+    [[ -f "$_ft/fzf-tab.plugin.zsh" ]] && source "$_ft/fzf-tab.plugin.zsh" && break
+  done
+  unset _ft
 fi
 
 # -- zoxide / direnv --
-eval "$(zoxide init zsh)"
-eval "$(direnv hook zsh)"
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
+command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
 # -- ssh --
 if [ -z "$SSH_AUTH_SOCK" ]; then

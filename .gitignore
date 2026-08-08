@@ -3,3 +3,7 @@
 *.swo
 *~
 .mimocode/
+*.bak
+*.bak.*
+*.save
+*.orig

@@ -1,5 +1,6 @@
 # -- core --
 brew "git"
+brew "git-delta"   # .gitconfig использует delta как pager/diffFilter
 brew "node"
 brew "python"
 brew "go"
@@ -13,6 +14,7 @@ brew "atuin"
 brew "direnv"
 brew "tlrc"
 brew "fzf"
+brew "zoxide"
 
 # -- editor --
 brew "neovim"
@@ -25,11 +27,11 @@ brew "fd"
 brew "ripgrep"
 brew "tree"
 brew "ncdu"
+brew "yazi"
 
 # -- terminal --
 brew "tmux"
-brew "tmux-resurrect"
-brew "tmux-continuum"
+# tmux-resurrect / tmux-continuum ставятся через tpm (см. install.sh), не через brew
 brew "btop"
 brew "fastfetch"
 brew "htop"
@@ -49,6 +51,7 @@ brew "httpie"
 brew "nmap"
 brew "mtr"
 brew "netcat"
+brew "mosh"
 brew "jq"
 brew "yq"
 

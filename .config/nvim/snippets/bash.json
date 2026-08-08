@@ -1,0 +1,23 @@
+{
+  "Bash Script Boilerplate": {
+    "prefix": "bashscript",
+    "body": [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      "",
+      "# Colors for terminal output",
+      "RED='\\033[0;31m'",
+      "GREEN='\\033[0;32m'",
+      "NC='\\033[0m' # No Color",
+      "",
+      "echo -e \"${GREEN}==> Starting script...${NC}\"",
+      "",
+      "main() {",
+      "    ${1:# Your code here}",
+      "}",
+      "",
+      "main \"$@\""
+    ],
+    "description": "Bash script template with strict mode and colored logs"
+  }
+}

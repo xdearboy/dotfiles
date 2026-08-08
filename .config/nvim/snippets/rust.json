@@ -1,0 +1,64 @@
+{
+  "Axum Web Server": {
+    "prefix": "axumapp",
+    "body": [
+      "use axum::{routing::get, Router};",
+      "use std::net::SocketAddr;",
+      "",
+      "#[tokio::main]",
+      "async fn main() {",
+      "    let app = Router::new().route(\"/\", get(|| async { \"Hello, World!\" }));",
+      "",
+      "    let addr = SocketAddr::from(([127, 0, 0, 1], ${1:3000}));",
+      "    println!(\"Listening on http://{}\", addr);",
+      "    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();",
+      "    axum::serve(listener, app).await.unwrap();",
+      "}"
+    ],
+    "description": "Axum web framework template"
+  },
+  "Actix Web Server": {
+    "prefix": "actixapp",
+    "body": [
+      "use actix_web::{get, App, HttpResponse, HttpServer, Responder};",
+      "",
+      "#[get(\"/\")]",
+      "async fn index() -> impl Responder {",
+      "    HttpResponse::Ok().body(\"Hello world!\")",
+      "}",
+      "",
+      "#[actix_web::main]",
+      "async fn main() -> std::io::Result<()> {",
+      "    HttpServer::new(|| App::new().service(index))",
+      "        .bind((\"127.0.0.1\", ${1:8080}))?",
+      "        .run()",
+      "        .await",
+      "}"
+    ],
+    "description": "Actix-web server template"
+  },
+  "Tokio Main": {
+    "prefix": "tokiomain",
+    "body": [
+      "#[tokio::main]",
+      "async fn main() -> Result<(), Box<dyn std::error::Error>> {",
+      "    ${1:println!(\"Hello, Tokio!\");}",
+      "    Ok(())",
+      "}"
+    ],
+    "description": "Tokio async main entrypoint"
+  },
+  "Serde Struct": {
+    "prefix": "serdestruct",
+    "body": [
+      "use serde::{Deserialize, Serialize};",
+      "",
+      "#[derive(Debug, Serialize, Deserialize)]",
+      "pub struct ${1:MyStruct} {",
+      "    pub id: u64,",
+      "    pub name: String,",
+      "}"
+    ],
+    "description": "Rust struct with Serde Serialize and Deserialize"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "React Functional Component (TS)": {
+    "prefix": "rfc",
+    "body": [
+      "import React from 'react';",
+      "",
+      "interface ${1:ComponentName}Props {",
+      "  ${2:children}?: React.ReactNode;",
+      "}",
+      "",
+      "export const ${1:ComponentName}: React.FC<${1:ComponentName}Props> = ({ ${2:children} }) => {",
+      "  return (",
+      "    <div className=\"${3:container}\">",
+      "      ${0}",
+      "    </div>",
+      "  );",
+      "};"
+    ],
+    "description": "React Functional Component with TypeScript interface"
+  },
+  "React useState": {
+    "prefix": "usest",
+    "body": [
+      "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState<${2:string}>(${3:initialState});"
+    ],
+    "description": "React useState hook"
+  },
+  "React useEffect": {
+    "prefix": "useef",
+    "body": [
+      "useEffect(() => {",
+      "  ${1:// effect code}",
+      "",
+      "  return () => {",
+      "    ${2:// cleanup}",
+      "  };",
+      "}, [${3}]);"
+    ],
+    "description": "React useEffect hook"
+  },
+  "Next.js App Router Page": {
+    "prefix": "nextpage",
+    "body": [
+      "import { Metadata } from 'next';",
+      "",
+      "export const metadata: Metadata = {",
+      "  title: '${1:Page Title}',",
+      "};",
+      "",
+      "export default function ${2:Page}() {",
+      "  return (",
+      "    <main className=\"container mx-auto p-4\">",
+      "      <h1 className=\"text-2xl font-bold\">${1:Page Title}</h1>",
+      "    </main>",
+      "  );",
+      "}"
+    ],
+    "description": "Next.js App Router Page Component"
+  },
+  "Next.js Route Handler": {
+    "prefix": "nextapi",
+    "body": [
+      "import { NextResponse } from 'next/server';",
+      "",
+      "export async function GET(request: Request) {",
+      "  return NextResponse.json({ message: 'Hello from Next.js API' });",
+      "}",
+      "",
+      "export async function POST(request: Request) {",
+      "  const body = await request.json();",
+      "  return NextResponse.json({ received: body }, { status: 201 });",
+      "}"
+    ],
+    "description": "Next.js App Router API Route handler"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "custom-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./python.json"
+      },
+      {
+        "language": ["javascriptreact", "typescriptreact", "javascript", "typescript"],
+        "path": "./react.json"
+      },
+      {
+        "language": ["javascript", "typescript"],
+        "path": "./express.json"
+      },
+      {
+        "language": "go",
+        "path": "./go.json"
+      },
+      {
+        "language": "rust",
+        "path": "./rust.json"
+      },
+      {
+        "language": "html",
+        "path": "./html.json"
+      },
+      {
+        "language": ["sh", "bash", "zsh"],
+        "path": "./bash.json"
+      }
+    ]
+  }
+}

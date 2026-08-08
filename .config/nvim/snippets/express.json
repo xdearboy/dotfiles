@@ -1,0 +1,37 @@
+{
+  "Express App Minimal": {
+    "prefix": "expressapp",
+    "body": [
+      "import express from 'express';",
+      "",
+      "const app = express();",
+      "const PORT = process.env.PORT || ${1:3000};",
+      "",
+      "app.use(express.json());",
+      "",
+      "app.get('/', (req, res) => {",
+      "  res.json({ message: 'Server is running' });",
+      "});",
+      "",
+      "app.listen(PORT, () => {",
+      "  console.log(`Server running on port ${PORT}`);",
+      "});"
+    ],
+    "description": "Express.js application boilerplate"
+  },
+  "Express Router": {
+    "prefix": "exrouter",
+    "body": [
+      "import { Router } from 'express';",
+      "",
+      "const router = Router();",
+      "",
+      "router.get('/${1:path}', (req, res) => {",
+      "  res.json({ status: 'ok' });",
+      "});",
+      "",
+      "export default router;"
+    ],
+    "description": "Express Router file template"
+  }
+}

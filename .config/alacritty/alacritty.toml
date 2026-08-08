@@ -71,3 +71,8 @@ mouse = { enabled = true, mods = "None" }
 
 [terminal.shell]
 program = "/bin/zsh"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

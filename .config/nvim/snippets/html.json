@@ -1,0 +1,20 @@
+{
+  "HTML5 Boilerplate with Tailwind": {
+    "prefix": "html5",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"ru\">",
+      "<head>",
+      "  <meta charset=\"UTF-8\">",
+      "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "  <title>${1:Document}</title>",
+      "  <script src=\"https://cdn.tailwindcss.com\"></script>",
+      "</head>",
+      "<body class=\"bg-slate-900 text-white min-h-screen flex flex-col justify-center items-center\">",
+      "  <h1 class=\"text-4xl font-bold\">${2:Hello World}</h1>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Modern HTML5 template with Tailwind CSS CDN"
+  }
+}

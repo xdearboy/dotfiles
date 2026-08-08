@@ -1,6 +1,6 @@
-[user]
-	name = xdearboy
-	email = xdearboy@users.noreply.github.com
+# личные данные (user.name / user.email) — в ~/.gitconfig.local, он не в репозитории
+[include]
+	path = ~/.gitconfig.local
 
 [init]
 	defaultBranch = main
@@ -55,3 +55,5 @@
 	unstage = reset HEAD --
 	last = log -1 HEAD
 	aliases = config --get-regexp alias
+[http]
+	postBuffer = 157286400
