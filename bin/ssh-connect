@@ -34,7 +34,7 @@ printf "  ${LOCK}  first time connecting to ${B}${HOST}${R}\n"
 printf "  ${KEY}  need to deploy SSH key\n\n"
 printf "  ${WAIT}  copying key (will ask for password)...\n\n"
 
-ssh-copy-id -o StrictHostKeyChecking=no -o ConnectTimeout=10 -p "$PORT" "$HOST" >/dev/null 2>&1
+ssh-copy-id -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -p "$PORT" "$HOST" >/dev/null 2>&1
 EXIT=$?
 
 if [ $EXIT -eq 0 ]; then

@@ -3,6 +3,9 @@ if [[ -f /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
+# path/PATH stay deduplicated no matter how many files prepend to them
+typeset -U path PATH
+
 # -- prompt — starship --
 command -v starship &>/dev/null && eval "$(starship init zsh)"
 
@@ -18,7 +21,7 @@ bindkey '^[[3~' delete-char
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
 SAVEHIST=50000
-setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY HIST_FIND_NO_DUPS
 
 command -v atuin &>/dev/null && eval "$(atuin init zsh)"
@@ -67,12 +70,7 @@ alias myip="curl -s ifconfig.me" localip="ipconfig getifaddr en0"
 alias ping3="ping -c 3" dns="dig +short" serve="python3 -m http.server 8000"
 alias sniff="sudo tcpdump -i en0 -l"
 
-# -- plugins --
 BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
-[[ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
-  source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-[[ -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
-  source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # -- completion --
 zmodload zsh/complist
@@ -126,10 +124,6 @@ if command -v fzf &>/dev/null; then
   export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 
   source <(fzf --zsh)
-  for _ft in ~/.zsh/plugins/fzf-tab ~/.oh-my-zsh/custom/plugins/fzf-tab; do
-    [[ -f "$_ft/fzf-tab.plugin.zsh" ]] && source "$_ft/fzf-tab.plugin.zsh" && break
-  done
-  unset _ft
 fi
 
 # -- zoxide / direnv --
@@ -137,10 +131,47 @@ command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
 # -- ssh --
+# launchd already provides an agent on macOS; only spawn one if it is missing.
 if [ -z "$SSH_AUTH_SOCK" ]; then
   eval "$(ssh-agent -s)" > /dev/null 2>&1
 fi
-ssh-add -l > /dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519 2>/dev/null
+ssh-add -l > /dev/null 2>&1 || ssh-add --apple-use-keychain ~/.ssh/id_ed25519 2>/dev/null
+
+# fuzzy-pick a host out of ~/.ssh/config
+s() {
+  local host
+  host=$(awk '/^[Hh]ost /{for(i=2;i<=NF;i++) if($i !~ /[*?!]/) print $i}' \
+    ~/.ssh/config ~/.ssh/config.d/*.conf(N) ~/.orbstack/ssh/config(N) \
+    | sort -u | fzf --prompt='ssh> ' --preview 'ssh -G {} | rg "^(hostname|user|port) "')
+  [[ -n $host ]] && ssh "$host"
+}
+
+# drop a hung ControlMaster socket when a host stops responding
+sx() { ssh -O exit "${1:?usage: sx <host>}" }
 
 [[ -d "$HOME/bin" ]] && path=("$HOME/bin" $path)
 alias sc="ssh-connect"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/devo/.lmstudio/bin"
+# End of LM Studio CLI section
+
+# -- plugins (must stay last) --
+# Order matters: fzf-tab needs compinit already done and has to bind Tab before
+# autosuggestions/syntax-highlighting wrap the ZLE widgets; syntax-highlighting
+# only sees widgets defined before it, so it goes at the very end.
+for _ft in ~/.zsh/plugins/fzf-tab ~/.oh-my-zsh/custom/plugins/fzf-tab; do
+  [[ -f "$_ft/fzf-tab.plugin.zsh" ]] && source "$_ft/fzf-tab.plugin.zsh" && break
+done
+unset _ft
+
+ZSH_AUTOSUGGEST_STRATEGY=(completion)
+[[ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+  source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+  source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+export PATH="$HOME/go/bin:$PATH"
+export PATH="/usr/local/bin:$PATH"

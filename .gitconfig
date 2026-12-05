@@ -21,11 +21,12 @@
 	syntax-theme = Catppuccin Mocha
 
 [merge]
-	conflictstyle = diff3
+	conflictstyle = zdiff3
 	tool = nvim
 
 [diff]
 	colorMoved = default
+	algorithm = histogram
 
 [pull]
 	rebase = true
@@ -36,6 +37,7 @@
 
 [fetch]
 	prune = true
+	prunetags = true
 
 [rerere]
 	enabled = true
@@ -57,3 +59,10 @@
 	aliases = config --get-regexp alias
 [http]
 	postBuffer = 157286400
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[rebase]
+	autosquash = true
+	autostash = true

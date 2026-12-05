@@ -3,13 +3,19 @@
     "workbench.iconTheme": "symbols",
     "workbench.productIconTheme": "Default Product Icons",
     "workbench.editor.labelFormat": "short",
-    "workbench.startupEditor": "newUntitledFile",
+    "workbench.startupEditor": "none",
     "workbench.activityBar.location": "top",
     "workbench.statusBar.visible": true,
     "workbench.tree.indent": 16,
     "workbench.list.smoothScrolling": true,
+    "window.density.editorTabHeight": "default",
+    "workbench.editor.tabSizing": "fit",
+    "workbench.editor.pinnedTabSizing": "compact",
+    "workbench.editor.highlightModifiedTabs": true,
     // Editor
-    "editor.fontFamily": "JetBrains Mono",
+    "editor.fontFamily": "'JetBrains Mono', monospace",
+    "editor.inlayHints.fontFamily": "JetBrains Mono",
+    "editor.codeLensFontFamily": "JetBrains Mono",
     "editor.fontSize": 14,
     "editor.lineHeight": 1.8,
     "editor.fontLigatures": true,
@@ -44,12 +50,45 @@
     "editor.linkedEditing": true,
     "editor.renderWhitespace": "none",
     // Terminal
-    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font Mono",
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono'",
     "terminal.integrated.smoothScrolling": true,
     "terminal.integrated.defaultProfile.osx": "zsh",
     // Python
     "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        },
         "editor.formatOnType": true
+    },
+    // Go
+    "[go]": {
+        "editor.defaultFormatter": "golang.go",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "gopls": {
+        "gofumpt": true,
+        "staticcheck": true
+    },
+    // Rust
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "editor.formatOnSave": true
+    },
+    "rust-analyzer.check.command": "clippy",
+    // Astro and TOML
+    "[astro]": {
+        "editor.defaultFormatter": "astro-build.astro-vscode",
+        "editor.formatOnSave": true
+    },
+    "[toml]": {
+        "editor.defaultFormatter": "tamasfe.even-better-toml",
+        "editor.formatOnSave": true
     },
     // Explorer
     "explorer.compactFolders": false,
@@ -66,17 +105,32 @@
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
-    // APC Customizations
-    "apc.electron": {
+    // Global UI
+    "custom-ui-style.electron": {
         "titleBarStyle": "hiddenInset"
     },
-    "apc.header": {
-        "height": 36
+    "custom-ui-style.font.monospace": "JetBrains Mono",
+    "custom-ui-style.font.sansSerif": "JetBrains Mono",
+    "custom-ui-style.external.imports": [
+        "file://${userHome}/.config/vscode/jetbrains-minimal.css"
+    ],
+    "workbench.colorCustomizations": {
+        "tab.activeBorder": "#00000000",
+        "tab.activeBorderTop": "#00000000",
+        "sideBar.border": "#2a2a2a",
+        "panel.border": "#2a2a2a",
+        "editorGroup.border": "#2a2a2a",
+        "statusBar.border": "#2a2a2a",
+        "titleBar.border": "#2a2a2a",
+        "widget.border": "#343434",
+        "widget.shadow": "#00000080"
     },
-    "apc.listRow": {
-        "height": 24
-    },
-    "apc.font.family": "JetBrains Mono",
+    "scm.inputFontFamily": "JetBrains Mono",
+    "chat.editor.fontFamily": "JetBrains Mono",
+    "debug.console.fontFamily": "JetBrains Mono",
+    "notebook.output.fontFamily": "JetBrains Mono",
+    "markdown.preview.fontFamily": "JetBrains Mono",
+    "biome.requireConfiguration": true,
     // Other
     "remote.autoForwardPortsSource": "hybrid",
     "security.workspace.trust.untrustedFiles": "open",
@@ -87,5 +141,50 @@
         "go": true,
         "Out-File": true
     },
-    "telemetry.telemetryLevel": "off"
+    "telemetry.telemetryLevel": "off",
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "http.systemCertificatesNode": true,
+    "chat.viewSessions.orientation": "stacked",
+    "files.exclude": {
+        "**/.trunk/*actions/": true,
+        "**/.trunk/*logs/": true,
+        "**/.trunk/*notifications/": true,
+        "**/.trunk/*out/": true,
+        "**/.trunk/*plugins/": true
+    },
+    "files.watcherExclude": {
+        "**/.astro/**": true,
+        "**/.venv/**": true,
+        "**/coverage/**": true,
+        "**/target/**": true,
+        "**/.trunk/*actions/": true,
+        "**/.trunk/*logs/": true,
+        "**/.trunk/*notifications/": true,
+        "**/.trunk/*out/": true,
+        "**/.trunk/*plugins/": true
+    },
+    "vs-kubernetes": {
+        "vs-kubernetes.crd-code-completion": "disabled"
+    },
+    "python.analysis.typeCheckingMode": "standard",
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://spec.openapis.org/": true,
+        "https://json-schema.org/": true,
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://biomejs.dev": true
+    },
+    "network.meteredConnection": "off",
+    "zig.zls.enabled": "off"
 }

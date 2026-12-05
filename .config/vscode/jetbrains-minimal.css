@@ -1,0 +1,173 @@
+@keyframes ui-pop-in {
+    0% {
+        opacity: 0;
+        translate: 0 -6px;
+        scale: 0.985;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+@keyframes ui-tab-in {
+    0% {
+        opacity: 0.72;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes ui-toast-in {
+    0% {
+        opacity: 0;
+        translate: 8px 0;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.auxiliarybar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.statusbar {
+    font-size: 12px;
+    letter-spacing: -0.12px;
+}
+
+.monaco-workbench .part.titlebar {
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.monaco-workbench .part.sidebar > .title .title-label h2,
+.monaco-workbench .part.auxiliarybar > .title .title-label h2 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container {
+    gap: 2px;
+    padding-left: 4px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+    border-radius: 7px 7px 0 0;
+    transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+    background-color: #242424 !important;
+    box-shadow: inset 0 -1px 0 #383838;
+    animation: ui-tab-in 140ms ease-out both;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.active) {
+    opacity: 0.72;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(.active):hover {
+    background-color: #202020 !important;
+    opacity: 1;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:not(:hover) .tab-actions {
+    opacity: 0;
+}
+
+.monaco-list-row {
+    border-radius: 5px;
+    transition: background-color 90ms ease, color 90ms ease;
+}
+
+.quick-input-widget {
+    top: 10vh !important;
+    border: 1px solid #363636 !important;
+    border-radius: 10px;
+    box-shadow: 0 18px 54px #00000080;
+    overflow: hidden;
+    animation: ui-pop-in 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.monaco-inputbox {
+    border-radius: 6px;
+}
+
+.monaco-button {
+    border-radius: 6px !important;
+    transition: filter 120ms ease;
+}
+
+.monaco-button:hover {
+    filter: brightness(1.08);
+}
+
+.monaco-editor .suggest-widget,
+.monaco-hover,
+.parameter-hints-widget,
+.context-view .monaco-menu {
+    border: 1px solid #343434 !important;
+    border-radius: 8px;
+    box-shadow: 0 12px 36px #00000066;
+    overflow: hidden;
+    animation: ui-pop-in 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.monaco-workbench > .notifications-center,
+.monaco-workbench > .notifications-toasts .notification-toast {
+    border: 1px solid #343434;
+    border-radius: 8px;
+    box-shadow: 0 12px 36px #00000066;
+    overflow: hidden;
+    animation: ui-toast-in 180ms ease-out both;
+}
+
+.monaco-workbench .part.statusbar .statusbar-item {
+    opacity: 0.72;
+    transition: opacity 120ms ease;
+}
+
+.monaco-workbench .part.statusbar .statusbar-item:hover {
+    opacity: 1;
+}
+
+.monaco-workbench .command-center-center {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.monaco-workbench .command-center-center:hover {
+    border-color: #343434;
+}
+
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item {
+    border-radius: 6px;
+    transition: background-color 120ms ease;
+}
+
+.monaco-workbench .part.activitybar .monaco-action-bar .action-item:hover {
+    background-color: #262626;
+}
+
+.monaco-scrollable-element > .scrollbar > .slider {
+    border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .monaco-workbench *,
+    .monaco-workbench *::before,
+    .monaco-workbench *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

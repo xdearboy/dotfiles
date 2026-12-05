@@ -92,9 +92,9 @@ LSP — lua, python, typescript, rust, go
 
 ## vscode
 
-35 расширений — python, go, rust, docker, k8s, ansible, gitlens, eslint
-
-автоустанавливаются через `install.sh`
+Расширения перечислены в `vscode/extensions.txt` и устанавливаются через `install.sh`.
+Общие настройки VS Code хранятся в `.config/Code/User/settings.json`, CSS темы — в `.config/vscode/`.
+На macOS установщик подключает настройки и CSS симлинками; для установки расширений нужен CLI `code` в `PATH`.
 
 ## скрипты
 
@@ -121,6 +121,7 @@ dotfiles/
     ├── starship.toml
     ├── alacritty/alacritty.toml
     ├── nvim/
+    ├── vscode/jetbrains-minimal.css
     ├── yazi/yazi.toml
     ├── karabiner/karabiner.json
     └── Code/User/settings.json

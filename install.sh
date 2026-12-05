@@ -62,6 +62,8 @@ link "$DOTFILES/.config/emacs/init.el"               "$HOME/.config/emacs/init.e
 # на macOS VS Code читает настройки отсюда, а не из ~/.config
 link "$DOTFILES/.config/Code/User/settings.json" \
      "$HOME/Library/Application Support/Code/User/settings.json"
+link "$DOTFILES/.config/vscode/jetbrains-minimal.css" \
+     "$HOME/.config/vscode/jetbrains-minimal.css"
 link "$DOTFILES/bin/h"             "$HOME/bin/h"
 link "$DOTFILES/bin/ssh-connect"   "$HOME/bin/ssh-connect"
 chmod +x "$DOTFILES/bin/h" "$DOTFILES/bin/ssh-connect"
@@ -98,12 +100,22 @@ if [[ ! -d "$HOME/.zsh/plugins/fzf-tab" ]]; then
 fi
 
 # vscode extensions
-if command -v code &>/dev/null && [[ -f "$DOTFILES/vscode/extensions.txt" ]]; then
-  echo "installing vscode extensions..."
-  while read -r ext; do
-    [[ -z "$ext" || "$ext" == \#* ]] && continue
-    code --install-extension "$ext" || true
-  done < "$DOTFILES/vscode/extensions.txt"
+if [[ -f "$DOTFILES/vscode/extensions.txt" ]]; then
+  if command -v code &>/dev/null; then
+    echo "installing vscode extensions..."
+    failed_extensions=()
+    while IFS= read -r ext || [[ -n "$ext" ]]; do
+      [[ -z "$ext" || "$ext" == \#* ]] && continue
+      if ! code --install-extension "$ext"; then
+        failed_extensions+=("$ext")
+      fi
+    done < "$DOTFILES/vscode/extensions.txt"
+    if (( ${#failed_extensions[@]} )); then
+      echo "  ! failed vscode extensions: ${failed_extensions[*]}"
+    fi
+  else
+    echo "  ! VS Code CLI 'code' not found; extensions were skipped"
+  fi
 fi
 
 echo ""

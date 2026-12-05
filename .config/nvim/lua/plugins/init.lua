@@ -211,9 +211,8 @@ return {
     config = function()
       require("neo-tree").setup({
         close_if_last_window = false,
-        window = { width = 30 },
+        window = { width = 30, position = "right" },
       })
-      vim.cmd("Neotree focus")
     end,
   },
   { "folke/which-key.nvim", event = "VeryLazy", opts = {} },

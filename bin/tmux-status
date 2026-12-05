@@ -1,0 +1,37 @@
+#!/bin/sh
+# status-right payload for tmux: project language, git branch, dirty marker.
+# Replaces three #(...) subshells that each re-entered the directory and ran git;
+# the old chain of && / || also printed every language at once for any match.
+set -u
+
+cd "${1:-$PWD}" 2>/dev/null || exit 0
+
+if [ -f package.json ]; then
+  lang='  node'
+elif [ -f Cargo.toml ]; then
+  lang='  rust'
+elif [ -f go.mod ]; then
+  lang='  go'
+elif [ -f pyproject.toml ] || [ -f requirements.txt ]; then
+  lang='  python'
+else
+  lang=''
+fi
+
+branch=''
+dirty=''
+# --porcelain -b returns the branch header and the dirty entries in one call.
+if status=$(git status --porcelain -b 2>/dev/null); then
+  branch=$(printf '%s\n' "$status" | sed -n '1{s|^## ||;s|^No commits yet on ||;s|\.\.\..*$||;p;}')
+  [ -n "$branch" ] && branch="  $branch"
+  printf '%s\n' "$status" | sed '1d' | grep -q . && dirty='*'
+fi
+
+# Nothing to show in $HOME; a stray package.json there is not a project.
+[ "$PWD" = "$HOME" ] && exit 0
+
+# Trailing space only when something was printed, so the time block that
+# follows does not butt up against the text.
+[ -n "$lang$branch$dirty" ] && tail=' ' || tail=''
+
+printf '#[fg=#f9e2af]%s#[fg=#fab387]%s#[fg=#f38ba8]%s%s' "$lang" "$branch" "$dirty" "$tail"

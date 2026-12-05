@@ -92,9 +92,9 @@ plugins — telescope, treesitter, copilot, gitsigns, todo-comments, which-key, 
 
 ## vscode
 
-35 extensions — python, go, rust, docker, k8s, ansible, gitlens, eslint
-
-auto-installed via `install.sh`
+Extensions are listed in `vscode/extensions.txt` and installed by `install.sh`.
+Shared VS Code settings live in `.config/Code/User/settings.json`; theme CSS lives in `.config/vscode/`.
+On macOS, the installer links the settings and CSS. The `code` CLI must be in `PATH` to install extensions.
 
 ## scripts
 
@@ -121,6 +121,7 @@ dotfiles/
     ├── starship.toml
     ├── alacritty/alacritty.toml
     ├── nvim/
+    ├── vscode/jetbrains-minimal.css
     ├── yazi/yazi.toml
     ├── karabiner/karabiner.json
     └── Code/User/settings.json
