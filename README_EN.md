@@ -92,6 +92,10 @@ plugins — telescope, treesitter, copilot, gitsigns, todo-comments, which-key, 
 
 ## vscode
 
+![VS Code with main.py open](vscode-preview.png)
+
+*VS Code · Min Dark · JetBrains Mono*
+
 Extensions are listed in `vscode/extensions.txt` and installed by `install.sh`.
 Shared VS Code settings live in `.config/Code/User/settings.json`; theme CSS lives in `.config/vscode/`.
 On macOS, the installer links the settings and CSS. The `code` CLI must be in `PATH` to install extensions.

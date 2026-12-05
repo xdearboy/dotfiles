@@ -92,6 +92,10 @@ LSP — lua, python, typescript, rust, go
 
 ## vscode
 
+![VS Code с открытым main.py](vscode-preview.png)
+
+*VS Code · Min Dark · JetBrains Mono*
+
 Расширения перечислены в `vscode/extensions.txt` и устанавливаются через `install.sh`.
 Общие настройки VS Code хранятся в `.config/Code/User/settings.json`, CSS темы — в `.config/vscode/`.
 На macOS установщик подключает настройки и CSS симлинками; для установки расширений нужен CLI `code` в `PATH`.
